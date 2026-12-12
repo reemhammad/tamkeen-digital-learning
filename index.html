@@ -15,7 +15,11 @@
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="shell hero-inner">
       <div class="brand-row">
-        <img class="brand-mark" src="assets/tamkeen-logo.png" alt="شعار تمكين – الأونروا">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <span class="dot d4"></span><span class="dot d5"></span><span class="dot d6"></span>
+          <span class="brand-core">ت</span>
+        </div>
         <div>
           <strong class="brand-name">تمكين</strong>
           <span class="brand-subtitle">برنامج التعليم – الأونروا</span>
@@ -76,7 +80,7 @@
     <section id="postsSection" class="posts-section" aria-labelledby="postsTitle">
       <div class="section-heading posts-heading">
         <div>
-          <p class="section-kicker">فهرس أولي من القناة</p>
+          <p class="section-kicker">من القناة مباشرة</p>
           <h2 id="postsTitle">أحدث المنشورات</h2>
         </div>
         <span id="resultsLabel" class="results-label" aria-live="polite"></span>
@@ -93,10 +97,10 @@
     <section class="data-note" aria-labelledby="dataTitle">
       <div class="note-icon" aria-hidden="true">↻</div>
       <div>
-        <h2 id="dataTitle">نسخة النشر الأولى جاهزة</h2>
-        <p>تعمل الواجهة والبحث والتصنيفات وروابط المنشورات الآن دون طلب أي صلاحيات إضافية. ستُضاف المزامنة التلقائية لاحقاً بعد اعتماد التطبيق من تقنية المعلومات.</p>
+        <h2 id="dataTitle">فهرسة متجددة</h2>
+        <p>تحتوي النسخة على فهرس أولي للمنشورات الأصلية المسترجعة من القناة. بعد إدخال معرّف تطبيق Microsoft Entra والموافقة على صلاحية القراءة، يجلب زر «تحديث الفهرس» جميع المنشورات الأصلية ويحدّثها تلقائياً.</p>
       </div>
-      <button id="settingsBtn" class="btn btn-secondary" type="button">تفاصيل المرحلة التالية</button>
+      <button id="settingsBtn" class="btn btn-secondary" type="button">إعداد الربط</button>
     </section>
   </main>
 
@@ -108,25 +112,29 @@
   </footer>
 
   <dialog id="settingsDialog" class="settings-dialog">
-    <section class="static-info-dialog" aria-labelledby="nextPhaseTitle">
+    <form method="dialog" id="settingsForm">
       <div class="dialog-heading">
         <div>
-          <p class="section-kicker">المرحلة الثانية</p>
-          <h2 id="nextPhaseTitle">الربط التلقائي لاحقاً</h2>
+          <p class="section-kicker">Microsoft Graph</p>
+          <h2>إعداد الربط المباشر</h2>
         </div>
-        <button class="icon-btn" id="closeInfoBtn" type="button" aria-label="إغلاق">×</button>
+        <button class="icon-btn" value="cancel" aria-label="إغلاق">×</button>
       </div>
-      <p class="dialog-help">هذه النسخة آمنة للنشر ولا تطلب تسجيل دخول إضافياً أو معرّف تطبيق.</p>
-      <ul class="next-phase-list">
-        <li>استيراد جميع المنشورات القديمة بعد اعتماد الصلاحية.</li>
-        <li>إضافة المنشورات الجديدة إلى الفهرس تلقائياً.</li>
-        <li>الحفاظ على روابط المنشورات وصلاحيات Teams الحالية.</li>
-        <li>التصنيف ضمن الأقسام الستة المعتمدة.</li>
-      </ul>
+      <p class="dialog-help">أدخل معرّف التطبيق الذي يزوّدك به مسؤول تقنية المعلومات. تم ضبط المعرّفات الأخرى للقناة الحالية مسبقاً.</p>
+      <label>معرّف تطبيق Entra (Client ID)
+        <input id="clientIdInput" type="text" inputmode="text" placeholder="00000000-0000-0000-0000-000000000000">
+      </label>
+      <details>
+        <summary>إعدادات متقدمة</summary>
+        <label>معرّف المستأجر (Tenant ID)<input id="tenantIdInput" type="text"></label>
+        <label>معرّف الفريق (Team ID)<input id="teamIdInput" type="text"></label>
+        <label>معرّف القناة (Channel ID)<input id="channelIdInput" type="text"></label>
+      </details>
       <div class="dialog-actions">
-        <button id="closeInfoPrimary" class="btn btn-primary" type="button">فهمت</button>
+        <button id="saveSettingsBtn" class="btn btn-primary" value="default">حفظ</button>
+        <button class="btn btn-secondary" value="cancel">إلغاء</button>
       </div>
-    </section>
+    </form>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

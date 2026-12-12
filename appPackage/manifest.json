@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "1.0.0",
+  "id": "61860d47-11ba-4c50-acf1-c6acde20661e",
+  "packageName": "org.unrwaedu.tamkeen.digitalindex",
+  "developer": {
+    "name": "Tamkeen Digital Learning",
+    "websiteUrl": "https://YOUR-HOST.example.com/tamkeen/",
+    "privacyUrl": "https://YOUR-HOST.example.com/tamkeen/privacy.html",
+    "termsOfUseUrl": "https://YOUR-HOST.example.com/tamkeen/terms.html"
+  },
+  "name": {
+    "short": "فهرس التعليم الرقمي",
+    "full": "تمكين – فهرس التعليم والتعلم الرقمي"
+  },
+  "description": {
+    "short": "فهرس تفاعلي لمنشورات قناة رقمنة التعليم والتعلم",
+    "full": "واجهة عربية للبحث والتصفية وفتح منشورات قناة تمكين – التعليم والتعلم الرقمي ضمن ستة تصنيفات معتمدة."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#103F5A",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://YOUR-HOST.example.com/tamkeen/index.html?configure=1",
+      "canUpdateConfiguration": true,
+      "scopes": ["team"],
+      "context": ["channelTab"]
+    }
+  ],
+  "validDomains": [
+    "YOUR-HOST.example.com",
+    "login.microsoftonline.com",
+    "graph.microsoft.com",
+    "cdn.jsdelivr.net",
+    "res.cdn.office.net"
+  ],
+  "defaultInstallScope": "team"
+}

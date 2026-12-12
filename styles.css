@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+
 :root {
   --navy: #103f5a;
   --navy-deep: #082f47;
@@ -22,7 +24,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
   line-height: 1.7;
 }
 button, input, select { font: inherit; }
@@ -48,7 +50,15 @@ a { color: inherit; }
 }
 .hero-inner { position: relative; min-height: 410px; padding: 34px 0 44px; }
 .brand-row { display: flex; align-items: center; gap: 13px; }
-.brand-mark { display: block; width: 61px; height: 61px; flex: 0 0 61px; object-fit: contain; }
+.brand-mark { position: relative; width: 61px; height: 61px; flex: 0 0 61px; }
+.brand-core { position: absolute; inset: 13px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--navy); font-weight: 800; font-size: 21px; z-index: 2; }
+.dot { position: absolute; width: 18px; height: 18px; border-radius: 4px 13px 13px 13px; transform-origin: 30px 30px; right: 21px; top: 2px; }
+.d1 { background: var(--blue); transform: rotate(0deg); }
+.d2 { background: var(--green); transform: rotate(60deg); }
+.d3 { background: var(--orange); transform: rotate(120deg); }
+.d4 { background: var(--red); transform: rotate(180deg); }
+.d5 { background: var(--purple); transform: rotate(240deg); }
+.d6 { background: #f0ca28; transform: rotate(300deg); }
 .brand-name { display: block; font-size: 22px; }
 .brand-subtitle { color: #c7dae5; font-size: 13px; }
 .hero-copy { max-width: 740px; margin-top: 46px; }
@@ -168,13 +178,3 @@ footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted
   .footer-inner { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
-
-/* Publish-first release additions */
-.static-info-dialog { padding: 0; }
-.next-phase-list { margin: 18px 0; padding-inline-start: 24px; color: var(--muted); }
-.next-phase-list li { margin: 7px 0; }
-.configuration-card { max-width: 680px; margin: 10vh auto 0; padding: 28px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); text-align: center; }
-.configuration-card img { width: 92px; height: 92px; object-fit: contain; }
-.configuration-card h1 { margin: 10px 0 4px; color: var(--navy); }
-.configuration-card p { color: var(--muted); }
-.configuration-status { display: inline-block; margin-top: 14px; padding: 8px 13px; border-radius: 999px; color: #0d6840; background: #e5f6ec; font-weight: 700; }
