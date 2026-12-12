@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إضافة فهرس تمكين إلى Teams</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="configuration-card">
+      <img src="assets/tamkeen-logo.png" alt="شعار تمكين">
+      <h1>فهرس التعليم الرقمي</h1>
+      <p>الواجهة جاهزة للإضافة إلى القناة كتَبويب. اضغطي «حفظ» في نافذة Microsoft Teams.</p>
+      <span class="configuration-status" id="status">جارٍ تهيئة التبويب…</span>
+    </section>
+  </main>
+  <script src="https://res.cdn.office.net/teams-js/2.37.0/js/MicrosoftTeams.min.js"></script>
+  <script>
+    (async () => {
+      const status = document.getElementById('status');
+      try {
+        await microsoftTeams.app.initialize();
+        microsoftTeams.pages.config.registerOnSaveHandler(async event => {
+          const base = new URL('index.html', location.href).href;
+          await microsoftTeams.pages.config.setConfig({ suggestedDisplayName: 'فهرس التعليم الرقمي', entityId: 'tamkeen-digital-index', contentUrl: base, websiteUrl: base });
+          event.notifySuccess();
+        });
+        microsoftTeams.pages.config.setValidityState(true);
+        status.textContent = 'جاهز للحفظ داخل Teams';
+      } catch (error) {
+        status.textContent = 'افتحي هذه الصفحة من داخل Microsoft Teams لإكمال الإضافة.';
+      }
+    })();
+  </script>
+</body>
+</html>

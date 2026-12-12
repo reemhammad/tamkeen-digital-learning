@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f5a">
+  <meta name="description" content="فهرس منشورات قناة تمكين – التعليم والتعلم الرقمي">
+  <title>تمكين – التعليم والتعلم الرقمي</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#postsSection">انتقل إلى المنشورات</a>
+
+  <header class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/tamkeen-logo.png" alt="شعار تمكين – الأونروا">
+        <div>
+          <strong class="brand-name">تمكين</strong>
+          <span class="brand-subtitle">برنامج التعليم – الأونروا</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">مجتمع مهني للتعلّم والممارسة</p>
+        <h1>فضاء التعليم والتعلّم الرقمي</h1>
+        <p>فهرس تفاعلي لمنشورات قناة «رقمنة التعليم والتعلم»؛ يجمع الخبرات والأدوات والممارسات الملهمة في مكان واحد.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#categories">استكشف التصنيفات</a>
+          <a class="btn btn-ghost" id="channelLink" href="#" target="_blank" rel="noopener">زيارة القناة</a>
+          <button class="btn btn-ghost" id="syncBtn" type="button">تحديث الفهرس</button>
+        </div>
+      </div>
+
+      <dl class="stats" aria-label="إحصاءات الفهرس">
+        <div><dt id="postsCount">0</dt><dd>منشورات</dd></div>
+        <div><dt id="categoriesCount">0</dt><dd>تصنيفات نشطة</dd></div>
+        <div><dt id="authorsCount">0</dt><dd>ناشرون</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="shell main-content">
+    <section class="controls" aria-label="البحث وخيارات العرض">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <span class="sr-only">البحث</span>
+        <input id="searchInput" type="search" placeholder="ابحث عن منشور أو أداة أو ناشر…" autocomplete="off">
+      </label>
+      <label class="select-wrap">
+        <span class="sr-only">ترتيب المنشورات</span>
+        <select id="sortSelect">
+          <option value="newest">الأحدث أولاً</option>
+          <option value="oldest">الأقدم أولاً</option>
+        </select>
+      </label>
+      <div class="view-switch" role="group" aria-label="طريقة العرض">
+        <button id="gridViewBtn" class="active" type="button" aria-pressed="true">بطاقات</button>
+        <button id="listViewBtn" type="button" aria-pressed="false">قائمة</button>
+      </div>
+      <button class="reset-btn" id="resetBtn" type="button">إعادة الضبط</button>
+    </section>
+
+    <section id="categories" class="category-section" aria-labelledby="categoriesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">تصفّح حسب الموضوع</p>
+          <h2 id="categoriesTitle">تصنيفات المنشورات</h2>
+        </div>
+        <span id="lastUpdated" class="updated-badge">آخر تحديث: —</span>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <section id="postsSection" class="posts-section" aria-labelledby="postsTitle">
+      <div class="section-heading posts-heading">
+        <div>
+          <p class="section-kicker">فهرس أولي من القناة</p>
+          <h2 id="postsTitle">أحدث المنشورات</h2>
+        </div>
+        <span id="resultsLabel" class="results-label" aria-live="polite"></span>
+      </div>
+      <div id="activeFilter" class="active-filter" hidden></div>
+      <div id="postsGrid" class="posts-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div aria-hidden="true">⌕</div>
+        <h3>لا توجد نتائج مطابقة</h3>
+        <p>جرّب كلمة أخرى أو أعد ضبط التصفية.</p>
+      </div>
+    </section>
+
+    <section class="data-note" aria-labelledby="dataTitle">
+      <div class="note-icon" aria-hidden="true">↻</div>
+      <div>
+        <h2 id="dataTitle">نسخة النشر الأولى جاهزة</h2>
+        <p>تعمل الواجهة والبحث والتصنيفات وروابط المنشورات الآن دون طلب أي صلاحيات إضافية. ستُضاف المزامنة التلقائية لاحقاً بعد اعتماد التطبيق من تقنية المعلومات.</p>
+      </div>
+      <button id="settingsBtn" class="btn btn-secondary" type="button">تفاصيل المرحلة التالية</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>تعلّم • شارك • ابتكر • تمكّن</span>
+      <span>تمكين – التعليم والتعلم الرقمي</span>
+    </div>
+  </footer>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <section class="static-info-dialog" aria-labelledby="nextPhaseTitle">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">المرحلة الثانية</p>
+          <h2 id="nextPhaseTitle">الربط التلقائي لاحقاً</h2>
+        </div>
+        <button class="icon-btn" id="closeInfoBtn" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <p class="dialog-help">هذه النسخة آمنة للنشر ولا تطلب تسجيل دخول إضافياً أو معرّف تطبيق.</p>
+      <ul class="next-phase-list">
+        <li>استيراد جميع المنشورات القديمة بعد اعتماد الصلاحية.</li>
+        <li>إضافة المنشورات الجديدة إلى الفهرس تلقائياً.</li>
+        <li>الحفاظ على روابط المنشورات وصلاحيات Teams الحالية.</li>
+        <li>التصنيف ضمن الأقسام الستة المعتمدة.</li>
+      </ul>
+      <div class="dialog-actions">
+        <button id="closeInfoPrimary" class="btn btn-primary" type="button">فهمت</button>
+      </div>
+    </section>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
